@@ -1,0 +1,25 @@
+// Import Grohe styles
+@import '_grohe-style.less';
+
+// Override default styles with Grohe styling
+.page-header {
+    background-color:  @grohe-dark-gray;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.footer {
+    background-color: @grohe-dark-gray;
+    color: #fff;
+    padding-bottom: 0;
+}
+
+// Apply Grohe styling to buttons
+.action.primary {
+    background: @grohe-blue;
+    border-color: @grohe-blue;
+    
+    &:hover {
+        background: @grohe-dark-blue;
+        border-color: @grohe-dark-blue;
+    }
+}
