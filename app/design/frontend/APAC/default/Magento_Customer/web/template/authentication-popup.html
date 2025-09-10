@@ -8,92 +8,136 @@
 <div class="block-authentication grohe-authentication"
      data-bind="afterRender: setModalElement, blockLoader: isLoading"
      style="display: none">
-    <div class="block block-new-customer"
-         data-bind="attr: {'data-label': $t('or')}">
-        <div class="block-title">
-            <strong id="block-new-customer-heading"
-                    role="heading"
-                    aria-level="2"
-                    data-bind="i18n: 'Create a GROHE account'"></strong>
-        </div>
-        <div class="block-content" aria-labelledby="block-new-customer-heading">
-            <p data-bind="i18n: 'Creating an account has many benefits:'"></p>
-            <ul>
-                <li data-bind="i18n: 'See order and shipping status'"></li>
-                <li data-bind="i18n: 'Track order history'"></li>
-                <li data-bind="i18n: 'Check out faster'"></li>
-            </ul>
-            <div class="actions-toolbar">
-                <div class="primary">
-                    <a class="action action-register primary" data-bind="attr: {href: registerUrl}">
-                        <span data-bind="i18n: 'Create an Account'"></span>
-                    </a>
-                </div>
+    <!-- Tab Navigation -->
+    <div class="authentication-tabs">
+        <div class="tab-header">
+            <div class="tab-item" data-tab="login" data-bind="click: switchTab.bind($data, 'login'), css: {active: activeTab() === 'login'}">
+                <span data-bind="i18n: 'Sign in'"></span>
+            </div>
+            <div class="tab-item" data-tab="register" data-bind="click: switchTab.bind($data, 'register'), css: {active: activeTab() === 'register'}">
+                <span data-bind="i18n: 'Create Account'"></span>
             </div>
         </div>
-    </div>
-
-    <div class="block block-customer-login"
-         data-bind="attr: {'data-label': $t('or')}">
-        <div class="block-title">
-            <strong id="block-customer-login-heading"
-                    role="heading"
-                    aria-level="2"
-                    data-bind="i18n: 'Sign in to your account'"></strong>
-        </div>
-        <!-- ko foreach: getRegion('messages') -->
-        <!-- ko template: getTemplate() --><!-- /ko -->
-        <!--/ko-->
-        <!-- ko foreach: getRegion('before') -->
-        <!-- ko template: getTemplate() --><!-- /ko -->
-        <!-- /ko -->
-        <div class="block-content" aria-labelledby="block-customer-login-heading">
-            <form class="form form-login"
-                  method="post"
-                  data-bind="event: {submit: login }"
-                  id="login-form">
-                <div class="fieldset login" data-bind="attr: {'data-hasrequired': $t('* Required Fields')}">
-                    <div class="field email required">
-                        <label class="label" for="customer-email"><span data-bind="i18n: 'Email Address'"></span></label>
-                        <div class="control">
-                            <input name="username"
-                                   id="customer-email"
-                                   type="email"
-                                   class="input-text"
-                                   data-mage-init='{"mage/trim-input":{}}'
-                                   data-bind="attr: {autocomplete: autocomplete}"
-                                   data-validate="{required:true, 'validate-email':true}">
-                        </div>
-                    </div>
-                    <div class="field password required">
-                        <label for="pass" class="label"><span data-bind="i18n: 'Password'"></span></label>
-                        <div class="control">
-                            <input name="password"
-                                   type="password"
-                                   class="input-text"
-                                   id="pass"
-                                   data-bind="attr: {autocomplete: autocomplete}"
-                                   data-validate="{required:true}">
-                        </div>
-                    </div>
-                    <!-- ko foreach: getRegion('additional-login-form-fields') -->
+        <div class="tab-content">
+            <!-- Login Tab Content -->
+            <div class="tab-pane" data-tab-content="login" data-bind="css: {active: activeTab() === 'login'}">
+                <div class="block block-customer-login">
+                    <!-- ko foreach: getRegion('messages') -->
+                    <!-- ko template: getTemplate() --><!-- /ko -->
+                    <!--/ko-->
+                    <!-- ko foreach: getRegion('before') -->
                     <!-- ko template: getTemplate() --><!-- /ko -->
                     <!-- /ko -->
-                    <div class="actions-toolbar">
-                        <input name="context" type="hidden" value="checkout" />
-                        <div class="primary">
-                            <button type="submit" class="action action-login secondary" name="send" id="send2">
-                                <span data-bind="i18n: 'Sign In'"></span>
-                            </button>
-                        </div>
-                        <div class="secondary">
-                            <a class="action" data-bind="attr: {href: forgotPasswordUrl}">
-                                <span data-bind="i18n: 'Forgot Your Password?'"></span>
-                            </a>
-                        </div>
+                    <div class="block-content">
+                        <form class="form form-login"
+                              method="post"
+                              data-bind="event: {submit: login }"
+                              id="login-form">
+                            <div class="fieldset login" data-bind="attr: {'data-hasrequired': $t('* Required Fields')}">
+                                <div class="field email required">
+                                    <label class="label" for="customer-email"><span data-bind="i18n: 'Email Address'"></span></label>
+                                    <div class="control">
+                                        <input name="username"
+                                               id="customer-email"
+                                               type="email"
+                                               class="input-text"
+                                               data-mage-init='{"mage/trim-input":{}}'
+                                               data-bind="attr: {autocomplete: autocomplete}"
+                                               data-validate="{required:true, 'validate-email':true}">
+                                    </div>
+                                </div>
+                                <div class="field password required">
+                                    <label for="pass" class="label"><span data-bind="i18n: 'Password'"></span></label>
+                                    <div class="control">
+                                        <input name="password"
+                                               type="password"
+                                               class="input-text"
+                                               id="pass"
+                                               data-bind="attr: {autocomplete: autocomplete}"
+                                               data-validate="{required:true}">
+                                    </div>
+                                </div>
+                                <!-- ko foreach: getRegion('additional-login-form-fields') -->
+                                <!-- ko template: getTemplate() --><!-- /ko -->
+                                <!-- /ko -->
+                                <div class="actions-toolbar">
+                                    <input name="context" type="hidden" value="checkout" />
+                                    <div class="secondary">
+                                        <div class="remind">
+                                            <div class="control">
+                                                <input type="checkbox" name="persistent_remember_me" id="remember-me" class="checkbox">
+                                                <label for="remember-me" class="label"><span data-bind="i18n: 'Keep me Logged In'"></span></label>
+                                            </div>
+                                        </div>
+                                        <a class="action remind" data-bind="attr: {href: forgotPasswordUrl}">
+                                            <span data-bind="i18n: 'Forgot Your Password?'"></span>
+                                        </a>
+                                    </div>
+                                    <div class="primary">
+                                        <button type="submit" class="action action-login primary" name="send" id="send2">
+                                            <span data-bind="i18n: 'Sign In'"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
-            </form>
+            </div>
+            
+            <!-- Register Tab Content -->
+            <div class="tab-pane" data-tab-content="register" data-bind="css: {active: activeTab() === 'register'}">
+                <div class="block block-new-customer">
+                    <div class="block-content">
+                        <p data-bind="i18n: 'Create a Studio GROHE account to specify products, download technical files, get expert support, and share your collections with members of your team.'"></p>
+                        <form class="form create account" id="register-form" data-bind="event: {submit: function(formUiElement, event) { return goToRegisterPage(); }}">
+                            <div class="fieldset" data-bind="attr: {'data-hasrequired': $t('* Required Fields')}">
+                                <div class="field email required">
+                                    <label class="label" for="register-email"><span data-bind="i18n: 'Email Address'"></span></label>
+                                    <div class="control">
+                                        <input name="email"
+                                               id="register-email"
+                                               type="email"
+                                               class="input-text"
+                                               data-validate="{required:true, 'validate-email':true}">
+                                    </div>
+                                </div>
+                                <div class="field password required">
+                                    <label for="register-password" class="label"><span data-bind="i18n: 'Password'"></span></label>
+                                    <div class="control">
+                                        <input name="password"
+                                               type="password"
+                                               class="input-text"
+                                               id="register-password"
+                                               data-validate="{required:true}">
+                                    </div>
+                                </div>
+                                <div class="field confirm password required">
+                                    <label for="register-password-confirm" class="label"><span data-bind="i18n: 'Confirm Password'"></span></label>
+                                    <div class="control">
+                                        <input name="password_confirmation"
+                                               type="password"
+                                               class="input-text"
+                                               id="register-password-confirm"
+                                               data-validate="{required:true, equalTo:'#register-password'}">
+                                    </div>
+                                </div>
+                                <div class="field choice newsletter">
+                                    <input type="checkbox" name="is_subscribed" id="register-newsletter" class="checkbox">
+                                    <label for="register-newsletter" class="label"><span data-bind="i18n: 'Sign up for newsletter'"></span></label>
+                                </div>
+                                <div class="actions-toolbar">
+                                    <div class="primary">
+                                        <button type="button" class="action action-register primary" data-bind="click: goToRegisterPage">
+                                            <span data-bind="i18n: 'Create Account'"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
